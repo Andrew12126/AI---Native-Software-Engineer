@@ -1,7 +1,6 @@
 /**
- * AI-Native SWE Career Hub — Pure Business Logic (Commit 2 base)
- * Tách riêng hàm thuần (pure functions, immutable) để dễ kiểm thử đơn vị (Unit Test)
- * và giải thích mạch lạc khi thuyết trình phản biện.
+ * AI-Native SWE Career Hub — Pure Business Logic (Commit 3: Roadmap & Checklist)
+ * Toàn bộ hàm đều thuần (pure, không mutate đầu vào) để đảm bảo dễ kiểm thử và bảo trì.
  */
 
 (function attachCareerHubLogic(globalScope) {
@@ -23,9 +22,59 @@
     return Math.round((clamped / maxValue) * 100);
   }
 
+  function filterRoadmap(items, year, plo) {
+    if (!Array.isArray(items)) return [];
+    return items.filter(function matchRoadmap(item) {
+      const matchYear = year === 'all' || year == null || Number(item.year) === Number(year);
+      const matchPlo = !plo || plo === 'all' || item.plo === plo;
+      return matchYear && matchPlo;
+    });
+  }
+
+  function calculateChecklistProgress(groups, checkedIds) {
+    if (!Array.isArray(groups)) {
+      return { completed: 0, total: 0, percent: 0, level: 'Mức khởi đầu' };
+    }
+    const validIds = new Set();
+    groups.forEach(function collectIds(group) {
+      if (Array.isArray(group.items)) {
+        group.items.forEach(function addItem(item) {
+          validIds.add(item.id);
+        });
+      }
+    });
+
+    const checkedSet = new Set(Array.isArray(checkedIds) ? checkedIds : []);
+    let completed = 0;
+    validIds.forEach(function countChecked(id) {
+      if (checkedSet.has(id)) completed += 1;
+    });
+
+    const total = validIds.size;
+    const percent = total > 0 ? Math.round((completed / total) * 100) : 0;
+
+    let level = 'Mức khởi đầu — Tập trung xây nền tảng năm 1';
+    if (percent >= 80) {
+      level = 'Sẵn sàng ứng tuyển Intern / Junior AI-Native SWE';
+    } else if (percent >= 50) {
+      level = 'Đang tăng tốc — Hoàn thiện kiểm thử & dự án thực tế';
+    } else if (percent >= 25) {
+      level = 'Đang hình thành nền tảng — Duy trì luyện Git & lập trình';
+    }
+
+    return {
+      completed: completed,
+      total: total,
+      percent: percent,
+      level: level
+    };
+  }
+
   const CareerHubLogic = Object.freeze({
     filterComparisons: filterComparisons,
-    calculateBarWidth: calculateBarWidth
+    calculateBarWidth: calculateBarWidth,
+    filterRoadmap: filterRoadmap,
+    calculateChecklistProgress: calculateChecklistProgress
   });
 
   if (typeof module !== 'undefined' && module.exports) {

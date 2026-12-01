@@ -1,5 +1,5 @@
 /**
- * AI-Native SWE Career Hub — UI Controller (Commit 3: + Roadmap & Skill Checklist)
+ * AI-Native SWE Career Hub — UI Controller (Complete)
  * Sử dụng createElement + textContent để đảm bảo an toàn XSS tuyệt đối.
  */
 
@@ -373,6 +373,116 @@
     });
   }
 
+  function renderQuizQuestions() {
+    const list = document.getElementById('quiz-questions');
+    if (!list) return;
+    clearChildren(list);
+
+    DATA.quizQuestions.forEach(function appendQuestion(q) {
+      const card = createEl('div', 'quiz-card');
+      const fieldset = document.createElement('fieldset');
+      fieldset.appendChild(createEl('legend', '', q.question));
+
+      const optsWrap = createEl('div', 'quiz-options');
+      q.options.forEach(function appendOption(opt) {
+        const label = createEl('label', 'quiz-option');
+        const radio = document.createElement('input');
+        radio.type = 'radio';
+        radio.name = q.id;
+        radio.value = String(opt.score);
+        label.appendChild(radio);
+        label.appendChild(createEl('span', '', opt.label));
+        optsWrap.appendChild(label);
+      });
+
+      fieldset.appendChild(optsWrap);
+      card.appendChild(fieldset);
+      list.appendChild(card);
+    });
+  }
+
+  function initQuizEvents() {
+    const form = document.getElementById('quiz-form');
+    const errorBox = document.getElementById('quiz-error');
+    const resultBox = document.getElementById('quiz-result');
+    const resetBtn = document.getElementById('quiz-reset');
+    if (!form || !errorBox || !resultBox) return;
+
+    form.addEventListener('submit', function onSubmitQuiz(event) {
+      event.preventDefault();
+      const answers = {};
+      DATA.quizQuestions.forEach(function collectAnswer(q) {
+        const selected = form.querySelector('input[name="' + q.id + '"]:checked');
+        if (selected) answers[q.id] = Number(selected.value);
+      });
+
+      const outcome = LOGIC.evaluateQuiz(DATA.quizQuestions, answers);
+      if (!outcome.valid) {
+        errorBox.textContent = outcome.error;
+        errorBox.removeAttribute('hidden');
+        resultBox.setAttribute('hidden', '');
+        return;
+      }
+
+      errorBox.setAttribute('hidden', '');
+      clearChildren(resultBox);
+      resultBox.appendChild(createEl('span', 'result-score', 'Điểm: ' + outcome.score + ' / ' + outcome.maxScore));
+      resultBox.appendChild(createEl('h3', '', outcome.tier));
+      resultBox.appendChild(createEl('p', '', outcome.summary));
+
+      const recTitle = createEl('h4', '', '3 hành động gợi ý cho học kỳ tới:');
+      resultBox.appendChild(recTitle);
+
+      const ul = createEl('ul', 'clean-list');
+      outcome.recommendations.forEach(function appendRec(rec) {
+        ul.appendChild(createEl('li', '', rec));
+      });
+      resultBox.appendChild(ul);
+      resultBox.removeAttribute('hidden');
+      resultBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+
+    if (resetBtn) {
+      resetBtn.addEventListener('click', function onResetQuiz() {
+        form.reset();
+        errorBox.setAttribute('hidden', '');
+        resultBox.setAttribute('hidden', '');
+        clearChildren(resultBox);
+      });
+    }
+  }
+
+  function renderFaqs(query) {
+    const list = document.getElementById('faq-list');
+    const emptyEl = document.getElementById('faq-empty');
+    if (!list) return;
+    clearChildren(list);
+
+    const matched = LOGIC.filterFaqs(DATA.faqs, query);
+    if (matched.length === 0) {
+      if (emptyEl) emptyEl.removeAttribute('hidden');
+      return;
+    }
+
+    if (emptyEl) emptyEl.setAttribute('hidden', '');
+    matched.forEach(function appendFaq(item, index) {
+      const details = createEl('details', 'faq-item');
+      if (index === 0 && !query) details.open = true;
+      details.appendChild(createEl('summary', '', item.question));
+      details.appendChild(createEl('div', 'faq-answer', item.answer));
+      list.appendChild(details);
+    });
+  }
+
+  function initFaqSearch() {
+    const searchInput = document.getElementById('faq-search');
+    if (!searchInput) return;
+
+    searchInput.addEventListener('input', function onSearchInput() {
+      renderFaqs(searchInput.value);
+    });
+  }
+
   function renderReferences() {
     const list = document.getElementById('references-list');
     if (!list) return;
@@ -402,6 +512,10 @@
     renderSkillGaps();
     renderChecklist();
     initChecklistReset();
+    renderQuizQuestions();
+    initQuizEvents();
+    renderFaqs('');
+    initFaqSearch();
     renderReferences();
   });
 })();

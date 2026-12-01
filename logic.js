@@ -1,10 +1,20 @@
 /**
- * AI-Native SWE Career Hub — Pure Business Logic (Commit 3: Roadmap & Checklist)
- * Toàn bộ hàm đều thuần (pure, không mutate đầu vào) để đảm bảo dễ kiểm thử và bảo trì.
+ * AI-Native SWE Career Hub — Pure Business Logic (Complete)
+ * Toàn bộ hàm đều thuần (pure, không mutate đầu vào) để dễ kiểm thử đơn vị (Unit Test)
+ * và giải thích mạch lạc khi thuyết trình phản biện.
  */
 
 (function attachCareerHubLogic(globalScope) {
   'use strict';
+
+  function normalizeVietnamese(text) {
+    return String(text || '')
+      .toLowerCase()
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .replace(/đ/g, 'd')
+      .trim();
+  }
 
   function filterComparisons(items, category) {
     if (!Array.isArray(items)) return [];
@@ -70,11 +80,97 @@
     };
   }
 
+  function evaluateQuiz(questions, answersMap) {
+    if (!Array.isArray(questions) || questions.length === 0) {
+      return { valid: false, error: 'Chưa có dữ liệu câu hỏi Quiz.', missingIndices: [] };
+    }
+
+    const safeAnswers = answersMap && typeof answersMap === 'object' ? answersMap : {};
+    const missingIndices = [];
+    let totalScore = 0;
+    const maxScore = questions.length * 3;
+
+    questions.forEach(function checkQuestion(q, idx) {
+      const selected = Number(safeAnswers[q.id]);
+      if (!Number.isInteger(selected) || selected < 1 || selected > 3) {
+        missingIndices.push(idx + 1);
+      } else {
+        totalScore += selected;
+      }
+    });
+
+    if (missingIndices.length > 0) {
+      return {
+        valid: false,
+        error: 'Vui lòng chọn đáp án cho câu số: ' + missingIndices.join(', ') + ' trước khi xem kết quả.',
+        missingIndices: missingIndices
+      };
+    }
+
+    if (totalScore >= 13) {
+      return {
+        valid: true,
+        score: totalScore,
+        maxScore: maxScore,
+        tier: 'Tư duy rất sát chuẩn AI-Native SWE',
+        summary: 'Bạn hiểu đúng vai trò kỹ sư phần mềm trong kỷ nguyên AI: dùng AI để tăng tốc nhưng luôn giữ quyền kiểm soát kiến trúc, kiểm chứng nguồn và kiểm thử mã.',
+        recommendations: [
+          'Bắt đầu xây 1–2 dự án cá nhân có dùng TypeScript/Python type hints và đẩy đầy đủ lịch sử commit lên GitHub.',
+          'Luyện viết Unit Test tự động cho dữ liệu biên ngay từ các đồ án môn học năm 1–2.',
+          'Thử tích hợp một LLM API cơ bản vào ứng dụng Web và thiết lập ràng buộc JSON output.'
+        ]
+      };
+    }
+
+    if (totalScore >= 9) {
+      return {
+        valid: true,
+        score: totalScore,
+        maxScore: maxScore,
+        tier: 'Có tiềm năng tốt — Cần rèn thói quen kiểm chứng',
+        summary: 'Bạn đã nắm được bức tranh chung của nghề nhưng đôi lúc vẫn có xu hướng tin nhanh vào kết quả AI hoặc chưa ưu tiên đúng thứ tự học nền tảng.',
+        recommendations: [
+          'Áp dụng quy tắc "đối chiếu tối thiểu 2 nguồn gốc" mỗi khi dùng AI tra cứu số liệu hoặc thư viện mới.',
+          'Củng cố chắc các học phần nền của LHU: Nhập môn lập trình, Cấu trúc dữ liệu & Giải thuật, CSDL và Git.',
+          'Thực hành viết Prompt đủ 5 thành phần để kiểm soát định dạng và chất lượng câu trả lời từ AI.'
+        ]
+      };
+    }
+
+    return {
+      valid: true,
+      score: totalScore,
+      maxScore: maxScore,
+      tier: 'Cần điều chỉnh nhận thức sớm về vai trò AI',
+      summary: 'Bạn đang có nguy cơ lệ thuộc vào AI hoặc hiểu nhầm giữa AI-Native Software Engineer và người chỉ gõ prompt / nhà nghiên cứu mô hình lõi.',
+      recommendations: [
+        'Đọc kỹ lại Mục 01 (So sánh nghề) và Mục 06 (FAQ) để phân biệt rõ giữa việc "nhờ AI viết hộ" và "điều phối AI có kiểm duyệt".',
+        'Tự tay giải các bài tập Nhập môn lập trình trước khi nhờ AI gợi ý tối ưu hay giải thích lỗi.',
+        'Xây dựng Kế hoạch học tập 4 năm (PLP) với mục tiêu rõ ràng cho học kỳ tới tại Khoa CNTT LHU.'
+      ]
+    };
+  }
+
+  function filterFaqs(faqs, query) {
+    if (!Array.isArray(faqs)) return [];
+    const normalizedQuery = normalizeVietnamese(query);
+    if (!normalizedQuery) return faqs.slice();
+
+    return faqs.filter(function matchFaq(item) {
+      const hayQuestion = normalizeVietnamese(item.question);
+      const hayAnswer = normalizeVietnamese(item.answer);
+      return hayQuestion.includes(normalizedQuery) || hayAnswer.includes(normalizedQuery);
+    });
+  }
+
   const CareerHubLogic = Object.freeze({
+    normalizeVietnamese: normalizeVietnamese,
     filterComparisons: filterComparisons,
     calculateBarWidth: calculateBarWidth,
     filterRoadmap: filterRoadmap,
-    calculateChecklistProgress: calculateChecklistProgress
+    calculateChecklistProgress: calculateChecklistProgress,
+    evaluateQuiz: evaluateQuiz,
+    filterFaqs: filterFaqs
   });
 
   if (typeof module !== 'undefined' && module.exports) {

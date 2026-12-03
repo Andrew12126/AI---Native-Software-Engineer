@@ -113,3 +113,31 @@ test('filterFaqs: supports accent-insensitive Vietnamese search and empty matche
   const noMatches = LOGIC.filterFaqs(DATA.faqs, 'xyz_khong_ton_tai_123');
   assert.equal(noMatches.length, 0);
 });
+
+test('multi-page routing: resolves hashes, aliases, metadata, and adjacent pager links', () => {
+  assert.equal(LOGIC.resolveRoute(''), 'home');
+  assert.equal(LOGIC.resolveRoute('#/'), 'home');
+  assert.equal(LOGIC.resolveRoute('#top'), 'home');
+  assert.equal(LOGIC.resolveRoute('#/so-sanh'), 'so-sanh');
+  assert.equal(LOGIC.resolveRoute('#checklist'), 'ky-nang');
+  assert.equal(LOGIC.resolveRoute('#/khong-ton-tai'), 'home');
+
+  const meta = LOGIC.getRouteMeta('#/lo-trinh');
+  assert.equal(meta.id, 'lo-trinh');
+  assert.equal(meta.hash, '#/lo-trinh');
+
+  const first = LOGIC.getAdjacentRoutes('home');
+  assert.equal(first.prev, null);
+  assert.equal(first.next.id, 'so-sanh');
+
+  const middle = LOGIC.getAdjacentRoutes('ky-nang');
+  assert.equal(middle.prev.id, 'lo-trinh');
+  assert.equal(middle.next.id, 'quiz');
+
+  const last = LOGIC.getAdjacentRoutes('tai-lieu');
+  assert.equal(last.prev.id, 'faq');
+  assert.equal(last.next, null);
+
+  assert.equal(DATA.homeCards.length, 6);
+  assert.equal(DATA.references.length, 8);
+});

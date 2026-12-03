@@ -500,9 +500,146 @@
     });
   }
 
+  function renderHomeCards() {
+    const grid = document.getElementById('home-cards');
+    if (!grid || !Array.isArray(DATA.homeCards)) return;
+    clearChildren(grid);
+
+    const checklistProgress = LOGIC.calculateChecklistProgress(DATA.checklistGroups, checkedSkillIds);
+
+    DATA.homeCards.forEach(function appendHomeCard(item) {
+      const link = createEl('a', 'overview-card');
+      const meta = LOGIC.getRouteMeta(item.route);
+      link.href = meta.hash;
+      link.setAttribute('data-route', item.route);
+
+      const top = document.createElement('div');
+      top.appendChild(createEl('span', 'badge', item.badge));
+      top.appendChild(createEl('h3', '', item.title));
+      top.appendChild(createEl('p', 'card-desc', item.desc));
+      link.appendChild(top);
+
+      const foot = createEl('div', 'overview-card-foot');
+      const statusText = item.route === 'ky-nang'
+        ? 'Đã đạt ' + checklistProgress.completed + '/' + checklistProgress.total + ' (' + checklistProgress.percent + '%)'
+        : 'Mở trang chuyên mục';
+      foot.appendChild(createEl('span', '', statusText));
+      foot.appendChild(createEl('span', '', '→'));
+      link.appendChild(foot);
+
+      grid.appendChild(link);
+    });
+  }
+
+  function renderPager(routeId) {
+    const pager = document.getElementById('page-pager');
+    const prevSlot = document.getElementById('pager-prev-slot');
+    const nextSlot = document.getElementById('pager-next-slot');
+    if (!pager || !prevSlot || !nextSlot) return;
+
+    clearChildren(prevSlot);
+    clearChildren(nextSlot);
+
+    const adjacent = LOGIC.getAdjacentRoutes(routeId);
+    if (adjacent.prev) {
+      const prevLink = createEl('a', 'btn btn-secondary', '← Trang trước: ' + adjacent.prev.label);
+      prevLink.href = adjacent.prev.hash;
+      prevLink.setAttribute('data-route', adjacent.prev.id);
+      prevSlot.appendChild(prevLink);
+    }
+
+    if (adjacent.next) {
+      const nextLink = createEl('a', 'btn btn-primary', 'Trang tiếp theo: ' + adjacent.next.label + ' →');
+      nextLink.href = adjacent.next.hash;
+      nextLink.setAttribute('data-route', adjacent.next.id);
+      nextSlot.appendChild(nextLink);
+    }
+  }
+
+  function renderRoute(rawHash, shouldScrollTop) {
+    const routeId = LOGIC.resolveRoute(rawHash);
+    const meta = LOGIC.getRouteMeta(routeId);
+
+    document.title = meta.pageTitle;
+
+    const views = document.querySelectorAll('.page-view');
+    views.forEach(function toggleView(view) {
+      const isMatch = view.getAttribute('data-page') === routeId;
+      if (isMatch) {
+        view.removeAttribute('hidden');
+        view.classList.remove('is-entering');
+        // Trigger CSS keyframe restart cleanly
+        void view.offsetWidth;
+        view.classList.add('is-entering');
+      } else {
+        view.setAttribute('hidden', '');
+        view.classList.remove('is-entering');
+      }
+    });
+
+    const navLinks = document.querySelectorAll('.main-nav a[data-route], .mobile-nav a[data-route]');
+    navLinks.forEach(function updateNavActive(link) {
+      const isActive = link.getAttribute('data-route') === routeId;
+      link.classList.toggle('is-active', isActive);
+      if (isActive) {
+        link.setAttribute('aria-current', 'page');
+      } else {
+        link.removeAttribute('aria-current');
+      }
+    });
+
+    const breadcrumbBar = document.getElementById('page-breadcrumb');
+    const breadcrumbCurrent = document.getElementById('breadcrumb-current');
+    if (breadcrumbBar && breadcrumbCurrent) {
+      if (routeId === 'home') {
+        breadcrumbBar.setAttribute('hidden', '');
+      } else {
+        breadcrumbCurrent.textContent = meta.label;
+        breadcrumbBar.removeAttribute('hidden');
+      }
+    }
+
+    if (routeId === 'home') {
+      renderHomeCards();
+    }
+
+    renderPager(routeId);
+
+    const mobileNav = document.getElementById('mobile-nav');
+    const menuBtn = document.getElementById('menu-toggle');
+    if (mobileNav && menuBtn) {
+      mobileNav.setAttribute('hidden', '');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }
+
+    if (shouldScrollTop) {
+      window.scrollTo(0, 0);
+    }
+  }
+
+  function initRouter() {
+    document.addEventListener('click', function onRouteLinkClick(event) {
+      const target = event.target.closest('a[data-route]');
+      if (!target) return;
+      const routeId = target.getAttribute('data-route');
+      const meta = LOGIC.getRouteMeta(routeId);
+      if (window.location.hash === meta.hash || (!window.location.hash && routeId === 'home')) {
+        event.preventDefault();
+        renderRoute(meta.hash, true);
+      }
+    });
+
+    window.addEventListener('hashchange', function onHashChange() {
+      renderRoute(window.location.hash, true);
+    });
+
+    renderRoute(window.location.hash, false);
+  }
+
   document.addEventListener('DOMContentLoaded', function boot() {
     initTheme();
     initMobileMenu();
+    renderHomeCards();
     renderComparisonFilters();
     renderComparisonTable();
     renderTools();
@@ -517,5 +654,6 @@
     renderFaqs('');
     initFaqSearch();
     renderReferences();
+    initRouter();
   });
 })();

@@ -12,7 +12,7 @@
 
   <header class="site-header">
     <div class="container header-inner">
-      <a href="#top" class="brand" aria-label="AI-Native SWE Career Hub">
+      <a href="#/" data-route="home" class="brand" aria-label="AI-Native SWE Career Hub">
         <span class="brand-mark" aria-hidden="true">AI</span>
         <span class="brand-text">
           <strong>AI-Native SWE</strong>
@@ -21,12 +21,14 @@
       </a>
 
       <nav class="main-nav" aria-label="Điều hướng chính">
-        <a href="#so-sanh">So sánh nghề</a>
-        <a href="#thi-truong">Thị trường</a>
-        <a href="#lo-trinh">Lộ trình CTĐT</a>
-        <a href="#checklist">Kỹ năng</a>
-        <a href="#quiz">Mini-Quiz</a>
-        <a href="#faq">FAQ</a>
+        <a href="#/" data-route="home">Trang chủ</a>
+        <a href="#/so-sanh" data-route="so-sanh">So sánh nghề</a>
+        <a href="#/thi-truong" data-route="thi-truong">Thị trường</a>
+        <a href="#/lo-trinh" data-route="lo-trinh">Lộ trình CTĐT</a>
+        <a href="#/ky-nang" data-route="ky-nang">Kỹ năng</a>
+        <a href="#/quiz" data-route="quiz">Mini-Quiz</a>
+        <a href="#/faq" data-route="faq">FAQ</a>
+        <a href="#/tai-lieu" data-route="tai-lieu">Tài liệu</a>
       </nav>
 
       <div class="header-actions">
@@ -52,50 +54,77 @@
     </div>
 
     <nav id="mobile-nav" class="mobile-nav" aria-label="Điều hướng di động" hidden>
-      <a href="#so-sanh">So sánh nghề</a>
-      <a href="#thi-truong">Thị trường 2025–2026</a>
-      <a href="#lo-trinh">Lộ trình 4 năm &amp; CTĐT</a>
-      <a href="#checklist">Checklist kỹ năng</a>
-      <a href="#quiz">Mini-Quiz 5 câu</a>
-      <a href="#faq">Câu hỏi thường gặp (FAQ)</a>
+      <a href="#/" data-route="home">Trang chủ</a>
+      <a href="#/so-sanh" data-route="so-sanh">So sánh nghề</a>
+      <a href="#/thi-truong" data-route="thi-truong">Thị trường 2025–2026</a>
+      <a href="#/lo-trinh" data-route="lo-trinh">Lộ trình 4 năm &amp; CTĐT</a>
+      <a href="#/ky-nang" data-route="ky-nang">Checklist kỹ năng</a>
+      <a href="#/quiz" data-route="quiz">Mini-Quiz 5 câu</a>
+      <a href="#/faq" data-route="faq">Câu hỏi thường gặp (FAQ)</a>
+      <a href="#/tai-lieu" data-route="tai-lieu">Tài liệu tham khảo IEEE</a>
     </nav>
   </header>
 
-  <main id="main-content">
-    <section id="top" class="hero">
-      <div class="container hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">Học phần Nhập môn Ngành CNTT (111106) · Chủ đề 02</p>
-          <h1>AI-Native Software Engineer</h1>
-          <p class="hero-lead">
-            Cẩm nang định hướng nghề nghiệp dành cho sinh viên năm nhất và năm hai ngành
-            Công nghệ Thông tin — Trường Đại học Lạc Hồng. Hiểu đúng bản chất nghề nghiệp,
-            đối chiếu 5 trụ cột CTĐT chuẩn ABET và tự đánh giá mức độ sẵn sàng của bản thân.
-          </p>
-          <div class="hero-cta">
-            <a href="#quiz" class="btn btn-primary">Làm Mini-Quiz 5 câu</a>
-            <a href="#lo-trinh" class="btn btn-secondary">Xem lộ trình 4 năm LHU</a>
-          </div>
-        </div>
+  <main id="main-content" class="site-main">
+    <div id="page-breadcrumb" class="breadcrumb-bar" hidden>
+      <div class="container breadcrumb-inner">
+        <a href="#/" data-route="home">Trang chủ</a>
+        <span class="breadcrumb-sep" aria-hidden="true">/</span>
+        <span id="breadcrumb-current" class="breadcrumb-current"></span>
+      </div>
+    </div>
 
-        <aside class="hero-card" aria-label="Tóm tắt vị trí nghề nghiệp">
-          <h2 class="card-title">Bản chất vị trí nghề nghiệp</h2>
-          <p class="card-desc">
-            Kỹ sư Phần mềm Tích hợp AI không phải là nhà nghiên cứu huấn luyện mô hình lõi từ đầu,
-            mà là người làm chủ nền tảng kỹ thuật phần mềm để:
-          </p>
-          <ul class="clean-list">
-            <li><strong>Thiết kế kiến trúc &amp; đặc tả:</strong> Xác định bài toán, cấu trúc hệ thống và ràng buộc rõ ràng trước khi sinh mã.</li>
-            <li><strong>Điều phối công cụ AI:</strong> Sử dụng hiệu quả Cursor, GitHub Copilot, Claude Code vào vòng đời phát triển.</li>
-            <li><strong>Kiểm duyệt &amp; kiểm thử:</strong> Phát hiện lỗi logic, bảo mật và "ảo giác" mã nguồn từ AI, chịu trách nhiệm chất lượng cuối cùng.</li>
-            <li><strong>Tích hợp LLM vào sản phẩm:</strong> Kết nối API mô hình ngôn ngữ, kiểm soát chi phí, độ trễ và độ tin cậy.</li>
-          </ul>
-          <p class="meta-note">Phạm vi tư vấn: Thực tập sinh (Intern) → Junior → Mid-level (0–3 năm kinh nghiệm).</p>
-        </aside>
+    <section id="page-home" class="page-view" data-page="home">
+      <div class="hero">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow">Học phần Nhập môn Ngành CNTT (111106) · Chủ đề 02</p>
+            <h1>AI-Native Software Engineer</h1>
+            <p class="hero-lead">
+              Cẩm nang định hướng nghề nghiệp dành cho sinh viên năm nhất và năm hai ngành
+              Công nghệ Thông tin — Trường Đại học Lạc Hồng. Chọn từng chuyên mục bên dưới
+              hoặc trên thanh menu để mở sang trang nội dung chi tiết tương ứng.
+            </p>
+            <div class="hero-cta">
+              <a href="#/quiz" data-route="quiz" class="btn btn-primary">Làm Mini-Quiz 5 câu</a>
+              <a href="#/lo-trinh" data-route="lo-trinh" class="btn btn-secondary">Xem lộ trình 4 năm LHU</a>
+            </div>
+          </div>
+
+          <aside class="hero-card" aria-label="Tóm tắt vị trí nghề nghiệp">
+            <h2 class="card-title">Bản chất vị trí nghề nghiệp</h2>
+            <p class="card-desc">
+              Kỹ sư Phần mềm Tích hợp AI không phải là nhà nghiên cứu huấn luyện mô hình lõi từ đầu,
+              mà là người làm chủ nền tảng kỹ thuật phần mềm để:
+            </p>
+            <ul class="clean-list">
+              <li><strong>Thiết kế kiến trúc &amp; đặc tả:</strong> Xác định bài toán, cấu trúc hệ thống và ràng buộc rõ ràng trước khi sinh mã.</li>
+              <li><strong>Điều phối công cụ AI:</strong> Sử dụng hiệu quả Cursor, GitHub Copilot, Claude Code vào vòng đời phát triển.</li>
+              <li><strong>Kiểm duyệt &amp; kiểm thử:</strong> Phát hiện lỗi logic, bảo mật và "ảo giác" mã nguồn từ AI, chịu trách nhiệm chất lượng cuối cùng.</li>
+              <li><strong>Tích hợp LLM vào sản phẩm:</strong> Kết nối API mô hình ngôn ngữ, kiểm soát chi phí, độ trễ và độ tin cậy.</li>
+            </ul>
+            <p class="meta-note">Phạm vi tư vấn: Thực tập sinh (Intern) → Junior → Mid-level (0–3 năm kinh nghiệm).</p>
+          </aside>
+        </div>
+      </div>
+
+      <div class="section home-overview">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <p class="section-tag">Điều hướng chuyên mục</p>
+              <h2>Khám phá từng trang nội dung</h2>
+              <p class="section-sub">
+                Nhấn vào từng thẻ để chuyển sang trang chi tiết độc lập, không cần cuộn trang dài.
+              </p>
+            </div>
+          </div>
+          <div id="home-cards" class="card-grid cols-3"></div>
+        </div>
       </div>
     </section>
 
-    <section id="so-sanh" class="section section-alt">
+    <section id="page-so-sanh" class="section page-view" data-page="so-sanh" hidden>
       <div class="container">
         <div class="section-head">
           <div>
@@ -128,14 +157,14 @@
       </div>
     </section>
 
-    <section id="thi-truong" class="section">
+    <section id="page-thi-truong" class="section page-view" data-page="thi-truong" hidden>
       <div class="container">
         <div class="section-head">
           <div>
             <p class="section-tag">02 · Số liệu thực tế 2025–2026</p>
             <h2>Bức tranh thị trường tuyển dụng &amp; thu nhập</h2>
             <p class="section-sub">
-              Tổng hợp và đối chiếu chéo từ báo cáo chính thức của GitHub Octoverse 2026 [1] và Báo cáo Lương IT Việt Nam của ITviec 2025–2026 [2].
+              Tổng hợp và đối chiếu chéo từ GitHub Octoverse 2026 [1], ITviec 2025–2026 [2], Stack Overflow 2025 [6], DORA 2025 [7] và Hội thảo IAB Khoa CNTT ĐH Lạc Hồng [8].
             </p>
           </div>
         </div>
@@ -157,7 +186,7 @@
       </div>
     </section>
 
-    <section id="lo-trinh" class="section section-alt">
+    <section id="page-lo-trinh" class="section page-view" data-page="lo-trinh" hidden>
       <div class="container">
         <div class="section-head">
           <div>
@@ -183,7 +212,7 @@
       </div>
     </section>
 
-    <section id="checklist" class="section">
+    <section id="page-ky-nang" class="section page-view" data-page="ky-nang" hidden>
       <div class="container">
         <div class="section-head">
           <div>
@@ -215,7 +244,7 @@
       </div>
     </section>
 
-    <section id="quiz" class="section section-alt">
+    <section id="page-quiz" class="section page-view" data-page="quiz" hidden>
       <div class="container">
         <div class="section-head">
           <div>
@@ -242,7 +271,7 @@
       </div>
     </section>
 
-    <section id="faq" class="section">
+    <section id="page-faq" class="section page-view" data-page="faq" hidden>
       <div class="container">
         <div class="section-head">
           <div>
@@ -268,7 +297,7 @@
       </div>
     </section>
 
-    <section id="tai-lieu" class="section section-alt">
+    <section id="page-tai-lieu" class="section page-view" data-page="tai-lieu" hidden>
       <div class="container">
         <div class="section-head">
           <div>
@@ -282,6 +311,13 @@
         <ol id="references-list" class="references-list"></ol>
       </div>
     </section>
+
+    <nav id="page-pager" class="page-pager" aria-label="Điều hướng giữa các trang">
+      <div class="container pager-inner">
+        <div id="pager-prev-slot"></div>
+        <div id="pager-next-slot"></div>
+      </div>
+    </nav>
   </main>
 
   <footer class="site-footer">
@@ -294,7 +330,8 @@
       </div>
       <div class="footer-links">
         <a href="https://github.com/Andrew12126/AI---Native-Software-Engineer" target="_blank" rel="noopener noreferrer">GitHub Repository</a>
-        <a href="#top">Lên đầu trang</a>
+        <a href="#/tai-lieu" data-route="tai-lieu">Tài liệu IEEE</a>
+        <a href="#/" data-route="home">Về Trang chủ</a>
       </div>
     </div>
   </footer>

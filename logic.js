@@ -163,14 +163,74 @@
     });
   }
 
+  const PAGE_ROUTES = Object.freeze([
+    { id: 'home', hash: '#/', label: 'Trang chủ', pageTitle: 'AI-Native SWE Career Hub — Trang chủ' },
+    { id: 'so-sanh', hash: '#/so-sanh', label: 'So sánh nghề', pageTitle: 'So sánh nghề · AI-Native SWE Career Hub' },
+    { id: 'thi-truong', hash: '#/thi-truong', label: 'Thị trường', pageTitle: 'Thị trường 2025–2026 · AI-Native SWE Career Hub' },
+    { id: 'lo-trinh', hash: '#/lo-trinh', label: 'Lộ trình CTĐT', pageTitle: 'Lộ trình 4 năm LHU · AI-Native SWE Career Hub' },
+    { id: 'ky-nang', hash: '#/ky-nang', label: 'Kỹ năng', pageTitle: 'Checklist kỹ năng · AI-Native SWE Career Hub' },
+    { id: 'quiz', hash: '#/quiz', label: 'Mini-Quiz', pageTitle: 'Mini-Quiz 5 câu · AI-Native SWE Career Hub' },
+    { id: 'faq', hash: '#/faq', label: 'FAQ', pageTitle: 'Hỏi đáp (FAQ) · AI-Native SWE Career Hub' },
+    { id: 'tai-lieu', hash: '#/tai-lieu', label: 'Tài liệu', pageTitle: 'Tài liệu tham khảo IEEE · AI-Native SWE Career Hub' }
+  ]);
+
+  const ROUTE_ALIASES = Object.freeze({
+    '': 'home',
+    'top': 'home',
+    'home': 'home',
+    'checklist': 'ky-nang'
+  });
+
+  function resolveRoute(rawHash) {
+    const cleaned = String(rawHash || '')
+      .trim()
+      .replace(/^#\/?/, '')
+      .replace(/\/+$/, '')
+      .toLowerCase();
+
+    if (Object.prototype.hasOwnProperty.call(ROUTE_ALIASES, cleaned)) {
+      return ROUTE_ALIASES[cleaned];
+    }
+
+    const found = PAGE_ROUTES.find(function matchRoute(route) {
+      return route.id === cleaned;
+    });
+    return found ? found.id : 'home';
+  }
+
+  function getRouteMeta(routeId) {
+    const normalized = resolveRoute(routeId);
+    return PAGE_ROUTES.find(function findMeta(route) {
+      return route.id === normalized;
+    }) || PAGE_ROUTES[0];
+  }
+
+  function getAdjacentRoutes(routeId) {
+    const normalized = resolveRoute(routeId);
+    const index = PAGE_ROUTES.findIndex(function findIdx(route) {
+      return route.id === normalized;
+    });
+    if (index < 0) {
+      return { prev: null, next: PAGE_ROUTES[1] || null };
+    }
+    return {
+      prev: index > 0 ? PAGE_ROUTES[index - 1] : null,
+      next: index < PAGE_ROUTES.length - 1 ? PAGE_ROUTES[index + 1] : null
+    };
+  }
+
   const CareerHubLogic = Object.freeze({
+    PAGE_ROUTES: PAGE_ROUTES,
     normalizeVietnamese: normalizeVietnamese,
     filterComparisons: filterComparisons,
     calculateBarWidth: calculateBarWidth,
     filterRoadmap: filterRoadmap,
     calculateChecklistProgress: calculateChecklistProgress,
     evaluateQuiz: evaluateQuiz,
-    filterFaqs: filterFaqs
+    filterFaqs: filterFaqs,
+    resolveRoute: resolveRoute,
+    getRouteMeta: getRouteMeta,
+    getAdjacentRoutes: getAdjacentRoutes
   });
 
   if (typeof module !== 'undefined' && module.exports) {

@@ -11,6 +11,45 @@
   'use strict';
 
   const CAREER_HUB_DATA = Object.freeze({
+    homeCards: Object.freeze([
+      {
+        route: 'so-sanh',
+        badge: 'Trang 01',
+        title: 'So sánh nghề & Công cụ',
+        desc: 'Khác biệt giữa Software Engineer truyền thống và AI-Native SWE cùng 4 lớp công cụ cốt lõi.'
+      },
+      {
+        route: 'thi-truong',
+        badge: 'Trang 02',
+        title: 'Thị trường & Thu nhập',
+        desc: 'Số liệu 2025–2026 từ GitHub Octoverse, ITviec, Stack Overflow, DORA và mức lương theo thâm niên.'
+      },
+      {
+        route: 'lo-trinh',
+        badge: 'Trang 03',
+        title: 'Lộ trình 4 năm & CTĐT LHU',
+        desc: 'Đối chiếu 5 trụ cột PLO1–PLO5 với học phần thật (150 tín chỉ) và 3 khoảng trống kỹ năng.'
+      },
+      {
+        route: 'ky-nang',
+        badge: 'Trang 04',
+        title: 'Checklist 12 kỹ năng',
+        desc: 'Tự đánh dấu năng lực hiện có để đo phần trăm sẵn sàng theo 4 nhóm kỹ năng trọng tâm.'
+      },
+      {
+        route: 'quiz',
+        badge: 'Trang 05',
+        title: 'Mini-Quiz 5 câu',
+        desc: 'Kiểm tra nhận thức nghề nghiệp qua 5 tình huống thực tế và nhận gợi ý cho học kỳ tới.'
+      },
+      {
+        route: 'faq',
+        badge: 'Trang 06',
+        title: 'Hỏi đáp thường gặp (FAQ)',
+        desc: 'Giải đáp các hiểu lầm phổ biến của sinh viên năm nhất và hỗ trợ tìm kiếm tiếng Việt không dấu.'
+      }
+    ]),
+
     comparisons: Object.freeze([
       {
         id: 'daily-work',
@@ -117,9 +156,9 @@
 
     hiringSignals: Object.freeze([
       'Thị trường IT Việt Nam 2025–2026 chuyển từ tuyển ồ ạt sang tuyển chọn lọc, ưu tiên ứng viên tạo ra năng suất thực tế [2].',
-      'Nền tảng lập trình vững (Cấu trúc dữ liệu, CSDL, OOP, Git, API) vẫn là bộ lọc bắt buộc ở vòng phỏng vấn kỹ thuật.',
-      'Ứng viên biết dùng công cụ AI để tăng tốc nhưng giải thích được mọi dòng code, phát hiện lỗi logic và viết test tự động được đánh giá rất cao [2], [3].',
-      'Biết sử dụng ngôn ngữ có kiểu dữ liệu rõ ràng (như TypeScript, Java, C#) và có dự án thật triển khai công khai trên GitHub là lợi thế rõ rệt [4].'
+      'Khảo sát toàn cầu củng cố cùng xu hướng: 84% lập trình viên dùng hoặc dự định dùng AI (Stack Overflow 2025), ~90% chuyên gia dùng hằng ngày (DORA 2025), nhưng chỉ 29%–33% tin vào độ chính xác tuyệt đối [6], [7].',
+      'Hội thảo IAB 2026 của Khoa CNTT ĐH Lạc Hồng nhấn mạnh doanh nghiệp cần sinh viên nắm chắc chuyên ngành để kiểm chứng và kiểm soát kết quả AI tạo ra [8].',
+      'Ứng viên biết dùng công cụ AI để tăng tốc nhưng giải thích được mọi dòng code, dùng ngôn ngữ kiểu chặt và viết test tự động được đánh giá rất cao [2], [3], [4].'
     ]),
 
     roadmap: Object.freeze([
@@ -352,7 +391,7 @@
     references: Object.freeze([
       {
         id: 1,
-        text: 'GitHub Staff, "Octoverse: Commits, pushes, reach new highs in 2026 as developers build with agents," The GitHub Blog, Nov. 2026.',
+        text: 'GitHub Staff, "Octoverse: Commits, pushes, reach new highs in 2026 as developers build with agents," The GitHub Blog, Oct. 28, 2026.',
         url: 'https://github.blog/news-insights/octoverse/octoverse-commits-pushes-reach-new-highs-in-2026-as-developers-build-with-agents/'
       },
       {
@@ -374,6 +413,21 @@
         id: 5,
         text: 'Khoa Công nghệ Thông tin – Trường Đại học Lạc Hồng, "Chương trình đào tạo Ngành Công nghệ Thông tin (Mã ngành 7.48.02.01) chuẩn ABET – 150 tín chỉ," Đồng Nai, 2026.',
         url: 'https://lhu.edu.vn/'
+      },
+      {
+        id: 6,
+        text: 'Stack Overflow, "2025 Stack Overflow Developer Survey — AI," Stack Overflow, 2025.',
+        url: 'https://survey.stackoverflow.co/2025/ai'
+      },
+      {
+        id: 7,
+        text: 'DORA (Google Cloud), "2025 State of AI-assisted Software Development," DORA Research, 2025.',
+        url: 'https://dora.dev/research/2025/'
+      },
+      {
+        id: 8,
+        text: 'Khoa Công nghệ Thông tin – Trường Đại học Lạc Hồng, "Doanh nghiệp cần gì ở sinh viên thời AI? Hội thảo IAB 2026 định hình năng lực đào tạo các ngành CNTT – AI – TMĐT – Truyền thông đa phương tiện," Feb. 3, 2026.',
+        url: 'https://cs.lhu.edu.vn/358/51006/Doanh-nghiep-can-gi-o-sinh-vien-thoi-AI-Hoi-thao-IAB-2026-dinh-hinh-nang-luc-dao-tao-cac-nganh-CNTT-AI-TMDT-Truyen-thong-da-phuong-tien.html'
       }
     ])
   });
